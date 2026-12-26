@@ -1,4 +1,4 @@
-import {samplePresenter, stepAt} from 'https://cdn.jsdelivr.net/gh/2noScript/sframe-character-sdk@v0.1.0-dev.1/dist/sframe-character-sdk.min.js'
+import {samplePresenter, stepAt} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/sframe-character-sdk.min.js'
 import {layout} from '../rig/parts.js'
 
 const rhythm = {times:[1.36, 4.48, 7.01, 10.52], period:13.4}

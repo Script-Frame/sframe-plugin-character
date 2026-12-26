@@ -38,7 +38,7 @@ Mỗi khóa trong `gestures` định nghĩa min, max, default. Cử chỉ của 
 
 ## Tích hợp
 
-Trong `<head>` của Comp, gộp hai bảng `imports` và `integrity` của [character-importmap.json](character-importmap.json) vào một `<script type="importmap">` trước module đầu tiên. Giữ nguyên các mục Film và thư viện khác. Nếu trùng khóa khác phiên bản hay hash, dừng và thống nhất phiên bản trước. Kỳ import trực tiếp [Character SDK công khai](https://github.com/2noScript/sframe-character-sdk) theo URL đã ghim. Lần tải đầu cần mạng. Không chép SDK vào thư mục nhân vật. Thao tác Add to Comp chỉ sao chép nhân vật.
+Trong `<head>` của Comp, gộp hai bảng `imports` và `integrity` của [character-importmap.json](character-importmap.json) vào một `<script type="importmap">` trước module đầu tiên. Giữ nguyên các mục Film và thư viện khác. Nếu trùng khóa khác phiên bản hay hash, dừng và thống nhất phiên bản trước. Kỳ import trực tiếp [Character SDK công khai](https://github.com/Script-Frame/sframe-character-sdk) theo URL đã ghim. Lần tải đầu cần mạng. Không chép SDK vào thư mục nhân vật. Thao tác Add to Comp chỉ sao chép nhân vật.
 
 Thêm hai khai báo vào trong main của Comp trước canvas. Dùng Worker hỗ trợ tài nguyên JSON.
 

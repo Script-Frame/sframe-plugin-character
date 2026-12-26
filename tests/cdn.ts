@@ -10,7 +10,7 @@ for (const item of items) {
   const file = join(root, dirname(item.entry), "character-importmap.json")
   const { imports, integrity } = await Bun.file(file).json()
   const url = imports["sframe-character-sdk"]
-  if (!/^https:\/\/cdn\.jsdelivr\.net\/gh\/2noScript\/sframe-character-sdk@v[\d.]+(?:-[\w.]+)?\/dist\/sframe-character-sdk\.min\.js$/.test(url)
+  if (!/^https:\/\/cdn\.jsdelivr\.net\/gh\/Script-Frame\/sframe-character-sdk@v[\d.]+(?:-[\w.]+)?\/dist\/sframe-character-sdk\.min\.js$/.test(url)
     || !integrity[url] || (pins.has(url) && pins.get(url) !== integrity[url])) {
     throw Error("Invalid Character SDK pin in " + file)
   }

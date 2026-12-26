@@ -1,4 +1,4 @@
-import {createPackActor, drawCanvasRig, presenterChannels} from 'https://cdn.jsdelivr.net/gh/2noScript/sframe-character-sdk@v0.1.0-dev.1/dist/sframe-character-sdk.min.js'
+import {createPackActor, drawCanvasRig, presenterChannels} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/sframe-character-sdk.min.js'
 import {loadDefinition} from './resources.js'
 import {drawStance,drawBelt} from './appearance/stance.js'
 import {actorObjects,createRig} from './rig/parts.js'

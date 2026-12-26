@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {performanceAt,stride} from '../plugins/ky/behavior/performance.js'
 import {createActor} from '../plugins/ky/character.js'
-import {stepAt} from 'https://cdn.jsdelivr.net/gh/2noScript/sframe-character-sdk@v0.1.0-dev.1/dist/sframe-character-sdk.min.js'
+import {stepAt} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/sframe-character-sdk.min.js'
 
 const model = JSON.parse(readFileSync(new URL('../plugins/ky/character.json', import.meta.url)))
 const index = JSON.parse(readFileSync(new URL('../plugins/ky/skin/index.json', import.meta.url)))

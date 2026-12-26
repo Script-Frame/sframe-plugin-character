@@ -3,10 +3,10 @@
   "id": "sframe.characters",
   "name": "SFrame Character Templates",
   "description": "Reusable Film characters with editable appearance, rig and behavior.",
-  "version": "1.0.8",
+  "version": "1.0.0",
   "kind": "characters_pack",
   "api_version": 1,
-  "repository": "https://github.com/2noScript/sframe-plugin-character",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-character",
   "license": "LicenseRef-SFrame",
   "author": {
     "name": "2noScript",
