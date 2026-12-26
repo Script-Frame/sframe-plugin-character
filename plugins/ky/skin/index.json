@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "skins": {
+    "explorer": {
+      "name": "Nhà thám hiểm",
+      "colors": {
+        "ink": "#130f1b", "face": "#f9ac63", "shadow": "#bd5536", "light": "#ffdb87",
+        "coat": "#13505d", "rim": "#53c4c3", "cloth": "#ed3920", "gold": "#ffb331",
+        "fold": "#a71920", "trim": "#ff8042", "lining": "#093746"
+      }
+    },
+    "crimson": {
+      "name": "Áo đỏ đô",
+      "colors": {
+        "ink": "#160d1e", "face": "#f9ac63", "shadow": "#bd5536", "light": "#ffdb87",
+        "coat": "#922038", "rim": "#fd8f61", "cloth": "#f4d996", "gold": "#ffe694",
+        "fold": "#ac6a32", "trim": "#fff5c9", "lining": "#4d182c"
+      }
+    },
+    "midnight": {
+      "name": "Đêm xanh",
+      "colors": {
+        "ink": "#0e0c1c", "face": "#f9ac63", "shadow": "#bd5536", "light": "#ffdb87",
+        "coat": "#30305f", "rim": "#919ff9", "cloth": "#26c6b7", "gold": "#c3f5ff",
+        "fold": "#106565", "trim": "#74fff2", "lining": "#191936"
+      }
+    }
+  }
+}

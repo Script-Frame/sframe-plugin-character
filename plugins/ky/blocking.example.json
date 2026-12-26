@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "action": "wave",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  },
+  {
+    "start": 3,
+    "end": 6,
+    "action": "address",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  },
+  {
+    "start": 6,
+    "end": 9,
+    "action": "point",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  },
+  {
+    "start": 9,
+    "end": 12,
+    "action": "inspect",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  },
+  {
+    "start": 12,
+    "end": 15,
+    "action": "listen",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  },
+  {
+    "start": 15,
+    "end": 18,
+    "action": "nod",
+    "x": 960,
+    "y": 236,
+    "scale": 0.79,
+    "continuous": true,
+    "performanceStart": 0
+  }
+]

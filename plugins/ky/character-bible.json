@@ -1,0 +1,27 @@
+{
+  "series_title": "Sử Đếm Ngược",
+  "style_mode": "canvas_2d",
+  "characters": [
+    {
+      "id": "ky",
+      "proportions": "Toàn thân, gốc giữa mặt, đế ủng dưới gốc 1014 đơn vị. Chừa 260 đơn vị phía trên và 800 đơn vị bên tay cầm kính.",
+      "face_identity": {
+        "source": "Thiết kế gốc của Sử Đếm Ngược",
+        "contour": "Gò má cao, hàm vát, cằm nhỏ",
+        "eyes_brows": "Mắt hạnh nhân, mày đậm lệch góc khi tò mò",
+        "nose_mouth": "Sống mũi gãy nét, khóe miệng nhếch nhẹ",
+        "details": "Tóc đen vuốt lệch, viền xanh, khăn đỏ gấp nếp"
+      },
+      "expressions": [
+        "blink",
+        "speak",
+        "look"
+      ],
+      "held_props": [
+        "lens"
+      ],
+      "definition": "character.json",
+      "wardrobe": "skin/index.json"
+    }
+  ]
+}

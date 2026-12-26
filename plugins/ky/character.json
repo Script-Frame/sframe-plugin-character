@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "id": "ky",
+  "name": "Kỳ",
+  "description": "Người dẫn chuyện Sử Đếm Ngược. Nhân vật toàn thân 2D, nền trong suốt.",
+  "skin": "explorer",
+  "action": "wave",
+  "actions": {
+    "idle": {
+      "name": "Đứng nghỉ",
+      "description": "Đứng tại chỗ, thở nhẹ và chớp mắt tự nhiên khi chờ đến lượt.",
+      "gestures": {
+        "speech": 0
+      }
+    },
+    "move": {
+      "name": "Bước sang bên",
+      "description": "Bước theo độ dời move_x và move_y, mặc định sang phải 360 đơn vị. Dùng khi cần tự đặt đích.",
+      "gestures": {
+        "move_x": 360,
+        "step_lift": 48,
+        "look": -0.6
+      }
+    },
+    "move_left": {
+      "name": "Bước sang trái",
+      "description": "Bước sang trái trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": -270,
+        "move_y": 0,
+        "step_lift": 44,
+        "look": 0.6
+      }
+    },
+    "move_right": {
+      "name": "Bước sang phải",
+      "description": "Bước sang phải trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": 270,
+        "move_y": 0,
+        "step_lift": 44,
+        "look": -0.6
+      }
+    },
+    "move_up": {
+      "name": "Bước lên trên",
+      "description": "Bước lên trên trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": 0,
+        "move_y": -120,
+        "step_lift": 44,
+        "look": 0
+      }
+    },
+    "move_down": {
+      "name": "Bước xuống dưới",
+      "description": "Bước xuống dưới trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": 0,
+        "move_y": 120,
+        "step_lift": 44,
+        "look": 0
+      }
+    },
+    "move_up_left": {
+      "name": "Bước chéo lên trái",
+      "description": "Bước chéo lên trái trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": -270,
+        "move_y": -120,
+        "step_lift": 44,
+        "look": 0.6
+      }
+    },
+    "move_up_right": {
+      "name": "Bước chéo lên phải",
+      "description": "Bước chéo lên phải trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": 270,
+        "move_y": -120,
+        "step_lift": 44,
+        "look": -0.6
+      }
+    },
+    "move_down_left": {
+      "name": "Bước chéo xuống trái",
+      "description": "Bước chéo xuống trái trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": -270,
+        "move_y": 120,
+        "step_lift": 44,
+        "look": 0.6
+      }
+    },
+    "move_down_right": {
+      "name": "Bước chéo xuống phải",
+      "description": "Bước chéo xuống phải trong khung hình, giữ tư thế chính diện và dừng ở điểm mới.",
+      "gestures": {
+        "move_x": 270,
+        "move_y": 120,
+        "step_lift": 44,
+        "look": -0.6
+      }
+    },
+    "blink": {
+      "name": "Chớp hai mắt",
+      "description": "Khép cả hai mắt rồi mở lại ở giữa nhịp nghỉ.",
+      "gestures": {
+        "blink": 1
+      }
+    },
+    "wink": {
+      "name": "Nháy mắt phải",
+      "description": "Nghiêng đầu và nháy riêng mắt phải của Kỳ để ra hiệu kín đáo.",
+      "gestures": {
+        "wink": 1,
+        "tilt": 0.08
+      }
+    },
+    "wave": {
+      "name": "Vẫy tay",
+      "description": "Giơ bàn tay phải, xòe các ngón và vẫy cổ tay để chào khán giả.",
+      "gestures": {
+        "arm": 1,
+        "shoulder": 0.38,
+        "bend": 0.54,
+        "wrist": -0.01,
+        "wave": 0.45,
+        "spread": 1,
+        "fan": 1
+      }
+    },
+    "address": {
+      "name": "Dẫn chuyện",
+      "description": "Dẫn chuyện trước khán giả, mở lòng bàn tay phải để giới thiệu chủ đề. Miệng theo giọng đọc.",
+      "gestures": {
+        "arm": 1,
+        "bend": -0.26,
+        "wrist": -0.31,
+        "spread": 1
+      }
+    },
+    "talk": {
+      "name": "Trò chuyện",
+      "description": "Nói chuyện bình thường với người bên cạnh, gật nhẹ và hé bàn tay theo nhịp câu.",
+      "gestures": {
+        "arm": 0.32,
+        "spread": 0.28,
+        "nod": 0.32,
+        "look": -0.42,
+        "speech": 0.8
+      }
+    },
+    "ask": {
+      "name": "Hỏi",
+      "description": "Nhướng mày, nghiêng đầu và mở lòng bàn tay để đặt câu hỏi, chờ phản hồi.",
+      "gestures": {
+        "arm": 0.84,
+        "shoulder": 0.27,
+        "bend": 0.11,
+        "spread": 0.84,
+        "tilt": -0.16,
+        "look": -0.55,
+        "brow_lift": 13,
+        "mouth_round": 0.38,
+        "speech": 0.85
+      }
+    },
+    "explain": {
+      "name": "Giải thích",
+      "description": "Xòe bàn tay, đưa ra trước và gật đầu để nhấn vào một ý cần giải thích.",
+      "gestures": {
+        "arm": 1,
+        "shoulder": 0.38,
+        "bend": 0.08,
+        "spread": 1,
+        "nod": 0.85,
+        "fan": 0.88,
+        "brow_lift": 4,
+        "speech": 0.94
+      }
+    },
+    "whisper": {
+      "name": "Thì thầm",
+      "description": "Cúi đầu về phía người nghe, liếc sang bên và hé môi nhỏ để nói khẽ một bí mật.",
+      "gestures": {
+        "arm": 0.14,
+        "head_y": 14,
+        "look": 0.8,
+        "tilt": 0.18,
+        "speech": 0.32,
+        "mouth_round": 0.72,
+        "brow_lift": -6
+      }
+    },
+    "exclaim": {
+      "name": "Cảm thán",
+      "description": "Ngẩng đầu, nhướng mày và giơ tay với các ngón xòe rộng, tròn miệng khi thốt lên bất ngờ.",
+      "gestures": {
+        "arm": 1,
+        "shoulder": 0.49,
+        "bend": 0.51,
+        "spread": 1,
+        "fan": 1,
+        "head_y": -15,
+        "brow_lift": 15,
+        "mouth_round": 0.86,
+        "speech": 1
+      }
+    },
+    "point": {
+      "name": "Chỉ hướng",
+      "description": "Duỗi ngón trỏ tay phải và nhìn về bên trái khung hình để hướng sự chú ý.",
+      "gestures": {
+        "arm": 1,
+        "shoulder": 0.43,
+        "bend": -0.12,
+        "wrist": 0.94,
+        "point": 1,
+        "look": 1
+      }
+    },
+    "inspect": {
+      "name": "Soi kính",
+      "description": "Đưa kính lúp lên bằng tay phải, nghiêng đầu và nhìn về bên trái khung hình để xem xét manh mối.",
+      "gestures": {
+        "arm": 1,
+        "shoulder": 0.24,
+        "bend": 0.26,
+        "wrist": -0.04,
+        "lens": 1,
+        "tilt": 0.09,
+        "look": 1
+      }
+    },
+    "listen": {
+      "name": "Lắng nghe",
+      "description": "Nghiêng đầu về phía người đối thoại, giữ miệng im ngay cả khi có tiếng nói.",
+      "gestures": {
+        "arm": 0.08,
+        "look": 1,
+        "tilt": -0.14,
+        "head_y": -5,
+        "speech": 0
+      }
+    },
+    "nod": {
+      "name": "Gật đầu",
+      "description": "Cúi rồi nâng đầu nhẹ để xác nhận hoặc đồng ý.",
+      "gestures": {
+        "arm": 0.12,
+        "nod": 1
+      }
+    }
+  },
+  "gestures": {
+    "move_x": {
+      "min": -600,
+      "max": 600,
+      "default": 0
+    },
+    "step_lift": {
+      "min": 0,
+      "max": 65,
+      "default": 44
+    },
+    "blink": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "wink": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "look": {
+      "min": -1,
+      "max": 1,
+      "default": 0.24
+    },
+    "tilt": {
+      "min": -0.3,
+      "max": 0.3,
+      "default": -0.06
+    },
+    "head_y": {
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    "nod": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "speech": {
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "arm": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "shoulder": {
+      "min": 0,
+      "max": 0.65,
+      "default": 0.045
+    },
+    "bend": {
+      "min": -0.5,
+      "max": 0.6,
+      "default": 0.09
+    },
+    "wrist": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "wave": {
+      "min": 0,
+      "max": 0.65,
+      "default": 0
+    },
+    "wave_hz": {
+      "min": 0.2,
+      "max": 3,
+      "default": 1.43
+    },
+    "spread": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "fan": {
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    "point": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "lens": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "move_y": {
+      "min": -600,
+      "max": 600,
+      "default": 0
+    },
+    "brow_lift": {
+      "min": -12,
+      "max": 16,
+      "default": 0
+    },
+    "mouth_round": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  }
+}
