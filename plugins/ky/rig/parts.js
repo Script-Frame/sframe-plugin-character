@@ -1,4 +1,4 @@
-import {HumanRig, HumanFaceRig} from '../runtime.js'
+import {HumanRig, HumanFaceRig} from 'https://cdn.jsdelivr.net/gh/2noScript/sframe-character-sdk@v0.1.0-dev.1/dist/sframe-character-sdk.min.js'
 
 export const layout = {
   shoulder:{x:-137,y:208}, upperArm:205, forearm:206, hipX:89, hipY:510, kneeY:785

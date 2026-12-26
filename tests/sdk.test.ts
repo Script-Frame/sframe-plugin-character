@@ -6,13 +6,16 @@ const { items } = await Bun.file(join(root, "plugin.json")).json()
 for (const entry of items) {
   test(entry.id + " delegates actions, gestures and skins to the Character SDK", async () => {
     const dir = dirname(join(root, entry.entry))
-    const runtime = await import(join(dir, "runtime.js"))
+    expect(await Bun.file(join(dir, "runtime.js")).exists()).toBe(false)
+    const pin = await Bun.file(join(dir, "character-importmap.json")).json()
+    const runtime = await import(pin.imports["sframe-character-sdk"])
     const factory = spyOn(runtime, "createPackActor")
     try {
       const { createActor } = await import(join(dir, "character.js"))
       const actor = createActor(await Bun.file(join(dir, "character.json")).json(),
         await Bun.file(join(dir, "skin/index.json")).json())
-      expect(actor.id).toBe(entry.id)
+      expect(entry.id).toMatch(/^[0-9]{3}$/)
+      expect(actor.id).toBe((await Bun.file(join(dir, "character.json")).json()).id)
       expect(factory).toHaveBeenCalledTimes(1)
       const shared = factory.mock.results[0].value
       expect(actor.prepare).toBe(shared.prepare)
