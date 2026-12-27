@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {performanceAt,stride} from '../plugins/ky/behavior/performance.js'
+import {performanceAt,sampleBody,stride} from '../plugins/ky/behavior/performance.js'
 import {createActor} from '../plugins/ky/character.js'
-import {stepAt} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/sframe-character-sdk.min.js'
+const pin = JSON.parse(readFileSync(new URL('../plugins/ky/character-importmap.json', import.meta.url)))
+const {stepAt,ticksPerSecond} = await import(pin.imports['sframe-character-sdk'])
 
 const model = JSON.parse(readFileSync(new URL('../plugins/ky/character.json', import.meta.url)))
 const index = JSON.parse(readFileSync(new URL('../plugins/ky/skin/index.json', import.meta.url)))
@@ -104,22 +105,34 @@ test('each action draws finite pick bounds for all active parts and preserves bo
   const previous = globalThis.Path2D
   globalThis.Path2D = class {}
   try {
-    for (const action of actions) for(let frame=0;frame<90;frame++) {
-      const parts = new Map()
-      actor.draw(context,frame/30,cue(action),undefined,(id,corners)=>{
-        assert.ok(corners.flat().every(Number.isFinite))
-        parts.set(id,corners)
-      })
-      const grip=performanceAt(frame/30,cue(action)).grip
-      assert.deepEqual([...parts.keys()].sort(),actor.objects.map(o=>o.id).filter(id=>id!=='ky.lens'||(cue(action).gestures.lens>0&&grip>0)).sort())
-      if(!cue(action).gestures.move_x && !cue(action).gestures.move_y)for(const foot of ['ky.leftBoot','ky.rightBoot']){
-        assert.equal(parts.get(foot)[2][1],300+(770+246)*.64)
-      }
-      for(const [x,y] of parts.get('ky'))assert.ok(x>=0&&x<=1920&&y>=0&&y<=1080)
-      for(const [id,height] of [['ky.rightArm',205+86],['ky.forearm',206+52]]) {
-        const [a,,,b] = parts.get(id)
-        assert.ok(Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-height*cue(action).scale)<1e-6)
-      }
+    for (const action of actions) {
+      const sequence = actor.actions([{action, durationSeconds:3}]).toFrames()
+      try {
+        for(let frame=0;frame<90;frame++) {
+          const sample = sequence.getFrame(frame*ticksPerSecond/30)
+          const hits = []
+          sample.draw(context,undefined,hits)
+          const {matrices} = sample.pose
+          const parts = new Map()
+          for(const {objectId,outline} of hits) {
+            assert.ok(outline.flat().every(Number.isFinite))
+            parts.set(objectId,outline.map(([x,y])=>[960+.64*x,300+.64*y]))
+          }
+          for(const joint of actor.previewJoints) {
+            assert.ok(matrices.get(joint.id).every(Number.isFinite), joint.id)
+          }
+          const grip=performanceAt(frame/30,cue(action)).grip
+          assert.deepEqual([...parts.keys()].sort(),actor.objects.map(o=>o.id).filter(id=>id!=='ky.lens'||(cue(action).gestures.lens>0&&grip>0)).sort())
+          if(!cue(action).gestures.move_x && !cue(action).gestures.move_y)for(const foot of ['ky.leftBoot','ky.rightBoot']){
+            assert.ok(Math.abs(parts.get(foot)[2][1] - (300+1016*.64)) < 1e-6)
+          }
+          for(const [x,y] of parts.get('ky'))assert.ok(x>=0&&x<=1920&&y>=0&&y<=1080)
+          for(const [id,height] of [['ky.rightArm',205+86],['ky.forearm',206+52]]) {
+            const [a,,,b] = parts.get(id)
+            assert.ok(Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-height*cue(action).scale)<1e-6)
+          }
+        }
+      } finally { sequence.dispose() }
     }
   } finally {
     if(previous===undefined) delete globalThis.Path2D
@@ -132,5 +145,54 @@ test('Kỳ uses the SDK face, hand, leg and prop hierarchy', () => {
   for(const [child,parent] of [['rightEye','face'],['face','head'],['rightHand','rightElbow'],
       ['rightElbow','rightArm'],['lens','rightHand'],['leftFoot','leftKnee'],['leftKnee','leftLeg']]) {
     assert.equal(bones.get(child),parent)
+  }
+})
+
+test('Library auditions isolate requested channels and never inherit a previous gesture', () => {
+  const sound = {start:0,hz:25,levels:'f'.repeat(75)}
+  const sample = (action,t = 1.35) => performanceAt(t,{...cue(action),preview:true},sound)
+  const rest = sample('idle',0)
+  const speaking = ['address','talk','ask','explain','whisper','exclaim']
+  for(const id of actions) {
+    const pose = sample(id)
+    assert.equal(pose.jaw>0,speaking.includes(id),id)
+    if (!['idle','wink','blink'].includes(id)) {
+      assert.equal(pose.open,1,id)
+      assert.equal(pose.rightOpen,1,id)
+    }
+  }
+  const blink = sample('blink')
+  assert.equal(blink.open,0)
+  assert.equal(blink.rightOpen,0)
+  assert.deepEqual(blink,{...rest,open:0,rightOpen:0})
+  assert.equal(sample('wink').open,1)
+  assert.equal(sample('wink').rightOpen,0)
+  assert.notEqual(sample('wave').wrist,rest.wrist)
+  assert.equal(sample('nod').wrist,rest.wrist)
+  assert.equal(sample('move_right').shoulder,rest.shoulder)
+  assert.equal(sample('wave').tilt,rest.tilt)
+  assert.deepEqual(sample('blink'),blink)
+})
+
+test('Kỳ keeps rigid thighs and shins while the sole follows each planted step', () => {
+  const distance = (a,b) => Math.hypot(a[4]-b[4],a[5]-b[5])
+  for (const action of actions.filter(id => id.startsWith('move'))) {
+    const shot = cue(action)
+    for (let frame=0;frame<90;frame++) {
+      const t = frame/30
+      const step = stepAt(frame/90,shot.gestures,stride)
+      const {matrices} = sampleBody(actor.rig,t,shot,performanceAt(t,shot))
+      for (const side of ['left','right']) {
+        const hip = matrices.get(side+'Leg')
+        const knee = matrices.get(side+'Knee')
+        const foot = matrices.get(side+'Foot')
+        const x = shot.x + shot.scale * (step.x + step[side].x + (side==='left' ? 89 : -89))
+        const y = shot.y + shot.scale * (step.y + step[side].y + 930)
+        assert.ok(Math.abs(distance(hip,knee)-275*shot.scale)<1e-6,action)
+        assert.ok(Math.abs(distance(knee,foot)-145*shot.scale)<1e-6,action)
+        assert.ok(Math.hypot(foot[4]-x,foot[5]-y)<1e-5,action+' ankle '+frame)
+        assert.ok(Math.abs(foot[1])<1e-6,action)
+      }
+    }
   }
 })

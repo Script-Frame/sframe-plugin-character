@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "id": "ky",
+  "item_id": "267",
   "name": "Kỳ",
   "description": "Người dẫn chuyện Sử Đếm Ngược. Nhân vật toàn thân 2D, nền trong suốt.",
   "skin": "explorer",
@@ -103,6 +104,8 @@
       }
     },
     "blink": {
+      "kind": "expression",
+      "durationSeconds": 0.6,
       "name": "Chớp hai mắt",
       "description": "Khép cả hai mắt rồi mở lại ở giữa nhịp nghỉ.",
       "gestures": {
@@ -110,6 +113,8 @@
       }
     },
     "wink": {
+      "kind": "expression",
+      "durationSeconds": 1.2,
       "name": "Nháy mắt phải",
       "description": "Nghiêng đầu và nháy riêng mắt phải của Kỳ để ra hiệu kín đáo.",
       "gestures": {
@@ -137,7 +142,8 @@
         "arm": 1,
         "bend": -0.26,
         "wrist": -0.31,
-        "spread": 1
+        "spread": 1,
+        "speech": 1
       }
     },
     "talk": {
@@ -237,7 +243,6 @@
       "name": "Lắng nghe",
       "description": "Nghiêng đầu về phía người đối thoại, giữ miệng im ngay cả khi có tiếng nói.",
       "gestures": {
-        "arm": 0.08,
         "look": 1,
         "tilt": -0.14,
         "head_y": -5,
@@ -248,7 +253,6 @@
       "name": "Gật đầu",
       "description": "Cúi rồi nâng đầu nhẹ để xác nhận hoặc đồng ý.",
       "gestures": {
-        "arm": 0.12,
         "nod": 1
       }
     }
@@ -277,12 +281,12 @@
     "look": {
       "min": -1,
       "max": 1,
-      "default": 0.24
+      "default": 0
     },
     "tilt": {
       "min": -0.3,
       "max": 0.3,
-      "default": -0.06
+      "default": 0
     },
     "head_y": {
       "min": -18,
@@ -297,7 +301,7 @@
     "speech": {
       "min": 0,
       "max": 1,
-      "default": 1
+      "default": 0
     },
     "arm": {
       "min": 0,
@@ -307,7 +311,7 @@
     "shoulder": {
       "min": 0,
       "max": 0.65,
-      "default": 0.045
+      "default": 0
     },
     "bend": {
       "min": -0.5,

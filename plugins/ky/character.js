@@ -1,8 +1,9 @@
-import {createPackActor, drawCanvasRig, presenterChannels} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/sframe-character-sdk.min.js'
+import {PackCharacter, drawCanvasRig, presenterChannels} from 'https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.2/dist/sframe-character-sdk.min.js'
 import {loadDefinition} from './resources.js'
 import {drawStance,drawBelt} from './appearance/stance.js'
-import {actorObjects,createRig} from './rig/parts.js'
+import {actorObjects,createRig,previewJoints} from './rig/parts.js'
 import {portrait} from './appearance/portrait.js'
+import {outfits} from './appearance/outfits.js'
 import {coat,gesture} from './appearance/costume.js'
 import {performanceAt,sampleBody} from './behavior/performance.js'
 
@@ -14,28 +15,29 @@ export async function loadKy(root, context) {
 
 export function createActor(model,index) {
  if (model.id !== 'ky') throw Error('Expected Kỳ character')
- const actor = createPackActor(model, index, {
+ for (const skin of Object.values(index.skins)) {
+   if (!Object.hasOwn(outfits,skin.outfit)) throw Error('Unknown outfit: '+skin.outfit)
+ }
+ const actor = new PackCharacter({id:model.id}, model, index, {
    rig:createRig(),
    channels:presenterChannels,
    colors: ['ink','face','shadow','light','coat','rim','cloth','gold','fold','trim','lining'],
    validatePose(values) {
      if (values.spread + values.point + values.lens > 1) throw Error('Conflicting hand gestures')
-   }
- })
- return {
-   ...actor,
-   objects:actorObjects(actor.name),
-   draw(canvas, time, cue, sound, hit) {
-     drawKy(actor, canvas, time, cue, sound, hit)
    },
- }
+   sampleRig(rig, time, cue, sound) {
+     return sampleBody(rig, time, cue, performanceAt(time, cue, sound))
+   }
+ }, (canvas, time, cue, sound, hit, matrices) => {
+   const pose = performanceAt(time, cue, sound)
+   drawKy(actor, canvas, cue, pose, matrices, hit, outfits[cue.outfit])
+ })
+ actor.objects = actorObjects(actor.name)
+ actor.previewJoints = previewJoints
+ return actor
 }
 
-function drawKy(actor,c,t,cue,sound,hit){
- if(!cue||t<cue.start||t>=cue.end)return
- const pose=performanceAt(t,cue,sound)
- if(!pose.entry)return
- const {matrices}=sampleBody(actor.rig,t,cue,pose)
+function drawKy(actor,c,cue,pose,matrices,hit,outfit){
  function fill(color,stroke,width,shape){
   if(color&&color!=='none'){c.fillStyle=color;shape?c.fill(shape):c.fill()}
   if(stroke){c.strokeStyle=stroke;c.lineWidth=width;shape?c.stroke(shape):c.stroke()}
@@ -51,9 +53,10 @@ function drawKy(actor,c,t,cue,sound,hit){
      c.lineCap='round'
      c.lineJoin='round'
      c.globalAlpha*=pose.entry
+     at('body',()=>outfit.back(g))
      drawStance(g,part)
      at('body',()=>{
-       coat(g,pose,part)
+       coat(g,pose,part,outfit)
        drawBelt(g,part)
        at('head',()=>portrait(g,pose,part))
        gesture(g,pose,cue.gestures,part)

@@ -1,6 +1,6 @@
 # Kỳ · Sử Đếm Ngược
 
-Chỉnh [character.json](character.json) trong bản sao của Comp. Đổi `"action": "wave"` thành `"action": "move"` để Kỳ bước sang phải. Đổi `"skin": "explorer"` thành `"skin": "crimson"` để mặc áo đỏ. Đổi `name` để sửa tên trong Objects, giữ nguyên ID. [Danh sách skin](skin/index.json) thuộc riêng Kỳ. Ba skin mẫu là ba phối màu trên cùng bộ trang phục.
+Chỉnh [character.json](character.json) trong bản sao của Comp. Đổi `"action": "wave"` thành `"action": "move"` để Kỳ bước sang phải. Đổi `"skin": "explorer"` thành `"skin": "crimson"` để mặc áo đỏ. Đổi `name` để sửa tên trong Objects, giữ nguyên ID. [Danh sách skin](skin/index.json) thuộc riêng Kỳ. Mỗi skin có kiểu áo, phụ kiện và bảng màu riêng.
 
 | action | Diễn xuất | Giá trị chỉnh được |
 |---|---|---|
@@ -18,6 +18,10 @@ Chỉnh [character.json](character.json) trong bản sao của Comp. Đổi `"ac
 | listen | Lắng nghe, miệng nghỉ | speech bằng 0, head_y theo đơn vị rig |
 | nod | Gật đầu | nod từ 0 đến 1 |
 
+## Xem thử trong Library
+
+Kỳ (267) đứng yên khi mở. Chọn một hàng để thử riêng, bấm Mix để ghép thêm động tác hoặc kéo thanh tua để dừng ở một khung. Rig và Skins giữ nguyên thời điểm đó. Chớp hai mắt kéo dài 0,6 giây, nháy mắt phải kéo dài 1,2 giây. Khi phối chớp mắt với đi bộ, bước đi tiếp tục sau khi mở mắt. Đứng nghỉ vẫn có nhịp thở và chớp mắt tự nhiên. Nhép miệng chỉ hoạt động khi `speech` lớn hơn 0 và có dữ liệu giọng. Trong Comp, ghép động tác thoại với các động tác dùng kênh độc lập.
+
 ## Tạo động tác từ các cử chỉ
 
 Mỗi khóa trong `gestures` định nghĩa min, max, default. Cử chỉ của action ghi đè giá trị mặc định. Cử chỉ của từng cue ghi đè action trong đúng đoạn diễn đó. Để vừa đi vừa nháy mắt, thêm vào `actions` rồi chọn `"action": "move_wink"`.
@@ -34,7 +38,7 @@ Mỗi khóa trong `gestures` định nghĩa min, max, default. Cử chỉ của 
 
 ## Khung và chuyển động
 
-`rig/parts.js` tạo HumanRig và HumanFaceRig của SDK. Kích thước artwork theo tọa độ của Kỳ. `behavior/performance.js` đặt nhịp mắt và chuyển các biểu cảm, động tác của SDK vào khớp. `drawCanvasRig` dùng chung ma trận cho hình và vùng chọn. Khi đóng renderer, gọi `ky.rig.dispose()`. Tạo lại actor ở lần mount sau.
+`rig/parts.js` tạo HumanRig và HumanFaceRig của SDK. Kích thước artwork theo tọa độ của Kỳ. `behavior/performance.js` đặt nhịp mắt và chuyển các biểu cảm, động tác của SDK vào khớp. `drawCanvasRig` dùng chung ma trận cho hình và vùng chọn. Khi đóng renderer, giải phóng chuỗi frame trước khi gọi `ky.dispose()`. Tạo lại actor ở lần mount sau.
 
 ## Tích hợp
 
@@ -47,23 +51,35 @@ Thêm hai khai báo vào trong main của Comp trước canvas. Dùng Worker h�
 <span hidden data-film-resource data-clip-asset="./characters/ky/skin/index.json"></span>
 ```
 
-Trong animation.js, import một lần, nạp mỗi lần mount và chuẩn bị cue theo giây.
+Trong `animation.js`, nạp nhân vật một lần mỗi khi mount. Để đổi trang phục, gọi `useSkin` trên bản thể. Các lượt lấy mẫu sau sẽ dùng trang phục mới.
 
 ```js
 import {loadKy} from './characters/ky/character.js'
 
-// Trong mount
-const ky = await loadKy(root,context)
-const cue = ky.prepare({start:0,end:3,x:960,y:236,scale:0.79,continuous:true,performanceStart:0})
-// Kết hợp đặt câu hỏi với đi chéo, đổi skin
-const next = ky.prepare({...cue.endPosition, start:3, end:6, scale:.64, action:'ask',
-  skin:'midnight', gestures:{move_x:180, move_y:-90, step_lift:28}})
-// Hoặc ky.prepare({...placement,action:'move',skin:'midnight',gestures:{move_x:-300,wink:1}})
+const ky = await loadKy(root, context)
+ky.useSkin('midnight')
+const frames = ky.actions([
+  {action:'move_right'},
+  {action:'blink', delaySeconds:0.5},
+]).toFrames()
 
-// Trong renderer sau nền, trước tiền cảnh
-ky.draw(ctx,frame.timeTicks/context.ticksPerSecond,cue,sound,register)
+// Tại mỗi tick cục bộ trong [0, frames.durationTicks)
+const frame = frames.getFrame(localTicks)
+ctx.save()
+ctx.translate(960, 300)
+ctx.scale(.64, .64)
+frame.draw(ctx)
+ctx.restore()
+
+// Khi đóng phiên
+frames.dispose()
+ky.dispose()
 ```
 
-Bỏ action và skin trong cue nếu muốn điều khiển bằng hai trường gốc. Điểm x,y là tâm mặt, đế giày thấp hơn 1014 × scale. Dùng `...cue.endPosition` ở đoạn sau để giữ cả hai tọa độ. Để diễn liên tục, giữ performanceStart và continuous qua các đoạn. Đoạn động tác tay nên dài tối thiểu 1,5 giây. Với thoại, sound gồm start tính theo giây, hz là tần số lấy mẫu và levels là chuỗi mức 0–f từ giọng riêng. Truyền undefined khi không có giọng.
+Gốc của Kỳ nằm ở tâm mặt. Dùng `frame.pose.matrices` khi vẽ lớp khớp và `frame.draw(ctx, undefined, hits)` để thu vùng chọn trong tọa độ nhân vật. Khi đưa vào Film, truyền chuỗi `frames` cho track và giữ chuỗi còn hiệu lực trong suốt cảnh.
 
-Đăng ký ky.objects với Film. Đưa ky.skins vào root.dataset.filmSkins theo ID ky. Ưu tiên skin của shot, rồi placement, cue và mặc định. register(objectId,outline) trả về bốn đỉnh vùng bao mỗi bộ phận, ưu tiên bộ phận trước toàn thân khi chọn. Dành node ky.lens cho cue có gestures.lens dương. Vẽ vào lớp có alpha. Module không xóa nền của cảnh.
+Mỗi mục trong `skin/index.json` chọn một bộ đồ trong [appearance/outfits.js](appearance/outfits.js). Explorer đeo dây da, Crimson có cầu vai và áo choàng, Midnight có mũ trùm và trâm trăng. Trang phục dùng chung khớp với nhân vật. `draw()` trả về ma trận của tư thế vừa vẽ. [rig/parts.js](rig/parts.js) đặt điểm đánh dấu ngay tại các khớp trên hình.
+
+## Dáng đi chính diện
+
+`behavior/performance.js` dùng `stepAt` để lấy vị trí chân và `solveTwoBoneIK` để gập từng gối. `rig/parts.js` quy định các mốc hông, đầu gối và cổ chân theo hình vẽ. Ống ủng theo cẳng chân, đế giày theo cổ chân. Hai vai đánh ngược chiều nhau theo nhịp chuyển trọng tâm. Khi cánh tay đang làm động tác riêng, động tác đó được ưu tiên. Các hướng đi là hướng trên màn hình, nhân vật vẫn nhìn về phía máy quay.

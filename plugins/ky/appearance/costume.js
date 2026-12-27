@@ -1,5 +1,5 @@
 import {layout} from '../rig/parts.js'
-export function coat(g,pose,part){
+export function coat(g,pose,part,outfit){
  const {path:p,line:l,oval:o}=g
  const {ink,face,shadow,coat,rim,gold,cloth}=g.colors
  part('body',[-168,136,336,391])
@@ -20,16 +20,17 @@ export function coat(g,pose,part){
   p('M-41 29Q-55 72 -27 66L-9 39L-21 16',face,ink,5)
   for(let i=0;i<3;i++)l(-13+i*16,90,-12+i*16,69,ink,3)
  })
- part('leftArm',[123,176,147,353])
- p('M136 175Q224 185 229 262L267 485L225 530H153L170 367L124 255Z',coat,ink,7)
- p('M147 181Q223 192 222 268L246 412L212 336L201 231Z',rim)
- p('M162 275L178 410L216 382L183 440L244 448L226 526H149Z','#081b27')
- p('M168 499L264 472L274 508L178 538Z','#97472e',ink,6)
- l(178,510,261,485,gold,4)
- o(239,499,7,7,gold,ink,3)
- p('M128 246L-71 476L-68 517L154 267Z','#854125',ink,6)
- l(133,259,-57,481,gold,4)
- p('M60 301L88 322L55 362L25 339Z','none',gold,9)
+ const pivot=layout.leftShoulder
+ g.at('leftArm',()=>g.group(-pivot.x,-pivot.y,1,0,()=>{
+   part('leftArm',[123,176,147,353])
+   p('M136 175Q224 185 229 262L267 485L225 530H153L170 367L124 255Z',coat,ink,7)
+   p('M147 181Q223 192 222 268L246 412L212 336L201 231Z',rim)
+   p('M162 275L178 410L216 382L183 440L244 448L226 526H149Z','#081b27')
+   p('M168 499L264 472L274 508L178 538Z','#97472e',ink,6)
+   l(178,510,261,485,gold,4)
+   o(239,499,7,7,gold,ink,3)
+ }))
+ outfit.front(g)
  g.at('scarf',()=>{
  part('scarf',[-125,93,276,211])
  p('M-89 117Q-161 189 -12 268L97 191L107 95Q-21 222 -89 117Z',cloth,ink,6)

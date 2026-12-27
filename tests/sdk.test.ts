@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from "bun:test"
+import { expect, test } from "bun:test"
 import { dirname, join } from "node:path"
 
 const root = join(import.meta.dir, "..")
@@ -9,35 +9,38 @@ for (const entry of items) {
     expect(await Bun.file(join(dir, "runtime.js")).exists()).toBe(false)
     const pin = await Bun.file(join(dir, "character-importmap.json")).json()
     const runtime = await import(pin.imports["sframe-character-sdk"])
-    const factory = spyOn(runtime, "createPackActor")
+    const { createActor } = await import(join(dir, "character.js"))
+    const model = await Bun.file(join(dir, "character.json")).json()
+    const index = await Bun.file(join(dir, "skin/index.json")).json()
+    const actor = createActor(model, index)
+    expect(model.item_id).toBe(entry.id)
+    expect(entry.id).toMatch(/^[0-9]{3}$/)
+    expect(actor.id).toBe(model.id)
+    expect(actor).toBeInstanceOf(runtime.PackCharacter)
+    const player = new runtime.CharacterPlayer(actor)
+    const priorPath = globalThis.Path2D
+    globalThis.Path2D = class {} as typeof Path2D
     try {
-      const { createActor } = await import(join(dir, "character.js"))
-      const actor = createActor(await Bun.file(join(dir, "character.json")).json(),
-        await Bun.file(join(dir, "skin/index.json")).json())
-      expect(entry.id).toMatch(/^[0-9]{3}$/)
-      expect(actor.id).toBe((await Bun.file(join(dir, "character.json")).json()).id)
-      expect(factory).toHaveBeenCalledTimes(1)
-      const shared = factory.mock.results[0].value
-      expect(actor.prepare).toBe(shared.prepare)
-      expect(actor.actions).toBe(shared.actions)
-      expect(actor.skins).toBe(shared.skins)
-      expect(actor.rig).toBe(shared.rig)
-      const sampler = spyOn(shared.rig, "sample")
-      const priorPath = globalThis.Path2D
-      globalThis.Path2D = class {} as typeof Path2D
-      try {
-        const ctx = new Proxy({}, { get: () => () => {} })
-        const cue = actor.prepare({ start: 0, end: 2, x: 0, y: 0, scale: 1 })
-        actor.draw(ctx, 1, cue, undefined, () => {})
-        expect(sampler).toHaveBeenCalled()
-      } finally {
-        sampler.mockRestore()
-        shared.rig.dispose()
-        if (priorPath === undefined) Reflect.deleteProperty(globalThis, "Path2D")
-        else globalThis.Path2D = priorPath
+      const ctx = new Proxy({}, { get: () => () => {} })
+      expect(player.getFrame().pose.writers.size).toBe(0)
+      for (const action of Object.keys(model.actions)) {
+        player.play([{ action }])
+        player.seek(Math.floor(player.durationTicks / 2))
+        for (const skin of Object.keys(index.skins)) {
+          player.useSkin(skin)
+          const frame = player.getFrame()
+          expect(frame.pose.cue.skin).toBe(skin)
+          expect(frame.pose.cue.action).toBe(action)
+          const hits = []
+          frame.draw(ctx, undefined, hits)
+          expect(hits.length).toBeGreaterThan(0)
+          for (const joint of actor.previewJoints) expect(frame.pose.matrices.has(joint.id)).toBe(true)
+        }
       }
     } finally {
-      factory.mockRestore()
+      player.dispose()
+      if (priorPath === undefined) Reflect.deleteProperty(globalThis, "Path2D")
+      else globalThis.Path2D = priorPath
     }
   })
 }
