@@ -8,11 +8,11 @@ Reusable characters with editable skins, rigs and actions for SFrame.
 https://github.com/Script-Frame/sframe-plugin-character
 ```
 
-Paste this URL into **Settings → Plugins → Add plugin**, then select **Download**.
+Enable **SFrame Character Templates** in **Settings → Plugins → Built-in**. If it is missing, use **Add plugin** with the URL above.
 
 ## Usage
 
-Open **Library → Characters** and add a [character](plugins/) to your project.
+Open **Library → Characters → Templates**, download and add a [character](plugins/) to your project.
 
 ## Links
 
