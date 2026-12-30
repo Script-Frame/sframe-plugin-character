@@ -24,23 +24,5 @@
         "thumbnail": "thumb.webp"
       }
     }
-  ],
-  "files": {
-    "LICENSE": "44346cd56fc07e53044e5a926bb27f94064968484e3972cde240a6ab37360239",
-    "plugins/ky/README.md": "0b05330c53c5ad0d0e0f8d3583cb60156a4b78143ff289f6cb5a2a3664ecf079",
-    "plugins/ky/appearance/costume.js": "e1070e80b0e88ae25676024bebebd763cd9e82979c908edab6691c4d93fa3bdc",
-    "plugins/ky/appearance/outfits.js": "e5fb213ebc7395bfe747fa3be04c01f324faddb3fe7bf4a705b154fdc614906b",
-    "plugins/ky/appearance/portrait.js": "2e1a1ea7bec5033632949a4db23b9d877dfa826931b7900a01182275dfdeff8a",
-    "plugins/ky/appearance/stance.js": "8565917a52e923b62e4842fa3906c1563d84c35061a21a988c11734c8dfe410d",
-    "plugins/ky/behavior/performance.js": "50f99f4aec8e0f5e32ab0b0fd8d25fee691ed53a96553340ecb5dd7cb6fd9901",
-    "plugins/ky/blocking.example.json": "2b40e976729d68ae16225ded81601bfa499a66a3b03b5962140d9a4dd45cfd02",
-    "plugins/ky/character-bible.json": "bd9faa29f6e38910b7d8c317f7978d07cc9d14bf77277a2aac84e42e232755b8",
-    "plugins/ky/character-importmap.json": "7f352b14451b733426dc0627512c1003c8c28747f2b35d736c72cdd78630e269",
-    "plugins/ky/character.js": "d704541b011c2d586b0f38e5a5664b2e46f6f42e04759d925f46bd7871dc12fc",
-    "plugins/ky/character.json": "f6ba64b35221159e3ca6db987354829368d7c431e4b28dbdc88fb650813e2d05",
-    "plugins/ky/resources.js": "aa53e670de79099e4c9d45a5999332b10145848d54aa981933a3c17ae9adae14",
-    "plugins/ky/rig/parts.js": "7bc2648a32f5820dd8b32cef7ba54b2dfbca3456ef5eb3c6e9762a540f67569a",
-    "plugins/ky/skin/index.json": "bc0b62e17f046c1a70b8957a78a471247584cd6bd146a7a29a212e148c9945eb",
-    "plugins/ky/thumb.webp": "21340000a8e642bb38a7c0f1583ff8f90c9f99b1aa2b3086dcbcef6d2a1c7139"
-  }
+  ]
 }
